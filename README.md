@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Програма «Відновлення»
 
-## Getting Started
+Веб-сайт для програми відновлення, що надає підтримку громадянам та бізнесу, які постраждали внаслідок війни.
 
-First, run the development server:
+## Технології
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **React Hook Form** + **Zod** (валідація форм)
+- **Supabase** (база даних, планується)
+
+## Встановлення та запуск
+
+### Локальна розробка
 
 ```bash
+# Встановити залежності
+npm install
+
+# Запустити dev-сервер
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Відкрити http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Build для продакшену
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Збірка проекту
+npm run build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Запуск продакшн-версії
+npm start
+```
 
-## Learn More
+## Структура проекту
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                  # Next.js App Router pages
+│   ├── about/           # Про нас
+│   ├── apply/           # Форма заявки
+│   ├── categories/      # Категорії постраждалих
+│   ├── conditions/      # Умови програми
+│   ├── contacts/        # Контакти
+│   ├── privacy/         # Політика конфіденційності
+│   ├── program/         # Програма відновлення
+│   ├── layout.tsx       # Root layout (Header, Footer)
+│   └── page.tsx         # Головна сторінка
+├── components/          # React компоненти
+│   ├── Header.tsx       # Навігація
+│   ├── Footer.tsx       # Підвал
+│   └── ApplicationForm.tsx  # Форма заявки
+└── app/globals.css      # Глобальні стилі
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Функціонал
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Реалізовано ✅
+- Головна сторінка з Hero, "Як це працює", Швидкі посилання
+- Сторінки: Про нас, Програма, Категорії, Умови, Контакти
+- Форма заявки з валідацією (React Hook Form + Zod)
+- Завантаження файлів (фото/PDF/DOC)
+- Адаптивний дизайн (mobile-first)
+- SEO-оптимізація (метадані для кожної сторінки)
 
-## Deploy on Vercel
+### В розробці 🚧
+- Інтеграція з Supabase (база даних для заявок)
+- API Route для обробки форми
+- Адмін-панель
+- reCAPTCHA
+- Google Analytics
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## База даних (Supabase) - TO DO
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Створіть таблицю `applications`:
+
+```sql
+CREATE TABLE applications (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  created_at TIMESTAMP DEFAULT NOW(),
+  category TEXT,
+  full_name TEXT,
+  tax_id TEXT,
+  phone TEXT,
+  email TEXT,
+  region TEXT,
+  city TEXT,
+  damage_type TEXT,
+  damage_date DATE,
+  description TEXT,
+  files JSONB
+);
+```
+
+### Налаштування:
+1. Створіть проект на [supabase.com](https://supabase.com)
+2. Скопіюйте URL та anon key
+3. Створіть `.env.local`:
+```
+NEXT_PUBLIC_SUPABASE_URL=your_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key
+```
+
+## Деплой
+
+### Vercel (рекомендовано)
+```bash
+# Встановити Vercel CLI
+npm i -g vercel
+
+# Деплой
+vercel
+```
+
+Або підключити GitHub репозиторій до Vercel для автоматичного деплою.
+
+### Інші платформи
+- Netlify
+- AWS Amplify
+- Azure Static Web Apps
+
+## TODO
+
+- [ ] Підключити Supabase
+- [ ] Реалізувати API для збереження заявок
+- [ ] Створити адмін-панель
+- [ ] Додати Google Maps на сторінку контактів
+- [ ] Додати Google Analytics
+- [ ] Додати reCAPTCHA
+- [ ] Багатомовність (i18n)
+
+## Ліцензія
+
+Проект створено для благодійних цілей.
